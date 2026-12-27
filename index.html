@@ -451,12 +451,12 @@
     </div>
 
     <section class="controls" aria-label="Clock controls">
-      <div class="digital-readout" id="digital-readout" aria-live="polite">--:--</div>
+      <div class="digital-readout" id="digital-readout" aria-live="polite" hidden>--:--</div>
 
       <div class="control-buttons">
         <button type="button" class="btn btn-active" id="mode-live-btn">Live Time</button>
         <button type="button" class="btn" id="mode-practice-btn">Practice Mode</button>
-        <button type="button" class="btn" id="toggle-digital-btn" aria-pressed="false">Hide Time</button>
+        <button type="button" class="btn" id="toggle-digital-btn" aria-pressed="true">Show Time</button>
         <button type="button" class="btn btn-secondary" id="reset-now-btn" hidden>Back to Now</button>
       </div>
 
@@ -466,6 +466,6 @@
     </section>
   </main>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>

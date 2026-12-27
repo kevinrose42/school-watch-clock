@@ -30,6 +30,7 @@
 
   const modeLiveBtn = document.getElementById("mode-live-btn");
   const modePracticeBtn = document.getElementById("mode-practice-btn");
+  const toggleDigitalBtn = document.getElementById("toggle-digital-btn");
   const resetNowBtn = document.getElementById("reset-now-btn");
   const practiceHint = document.getElementById("practice-hint");
 
@@ -260,7 +261,7 @@
   }
 
   // Wire up events
-  let digitalVisible = true;
+  let digitalVisible = false;
   function toggleDigitalTime() {
     digitalVisible = !digitalVisible;
     digitalReadout.hidden = !digitalVisible;
