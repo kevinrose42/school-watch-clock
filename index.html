@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Watch — Interactive Analog Clock</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ff3308'/%3E%3Ccircle cx='32' cy='32' r='23' fill='%230099dd'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23ffffff'/%3E%3Cline x1='32' y1='32' x2='32' y2='18' stroke='%230e5fb3' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='32' y1='32' x2='42' y2='32' stroke='%23e21d24' stroke-width='4.5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%23333'/%3E%3C/svg%3E">
+  <meta name="description" content="A faithful interactive replica of a colorful kids' School Watch featuring a red-orange bezel, blue minute ring, rainbow hour circles, and a monster truck hour hand.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="stage">
+    <h1 class="sr-only">School Watch Interactive Clock</h1>
+
+    <div class="watch-container" id="watch-container">
+      <svg
+        id="watch-svg"
+        class="watch-svg"
+        viewBox="0 0 600 720"
+        width="600"
+        height="720"
+        role="img"
+        aria-label="Analog kids' School Watch showing the current time"
+      >
+        <defs>
+          <!-- Drop shadow for entire watch -->
+          <filter id="watch-shadow" x="-20%" y="-15%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#1a2433" flood-opacity="0.24" />
+            <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#1a2433" flood-opacity="0.14" />
+          </filter>
+
+          <!-- Subtle hand shadows -->
+          <filter id="hand-shadow" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="2" dy="4" stdDeviation="3.2" flood-color="#0b1524" flood-opacity="0.34" />
+          </filter>
+
+          <filter id="truck-shadow" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="1" dy="2.2" stdDeviation="1.6" flood-color="#2b0804" flood-opacity="0.45" />
+          </filter>
+
+          <!-- Red-orange plastic bezel gradient -->
+          <radialGradient id="bezel-grad" cx="38%" cy="28%" r="72%">
+            <stop offset="0%" stop-color="#ff5a26" />
+            <stop offset="45%" stop-color="#ff2f06" />
+            <stop offset="85%" stop-color="#dc1e00" />
+            <stop offset="100%" stop-color="#a81300" />
+          </radialGradient>
+
+          <!-- Inner bezel lip shadow gradient -->
+          <radialGradient id="bezel-lip" cx="50%" cy="50%" r="50%">
+            <stop offset="86%" stop-color="#8c1000" stop-opacity="0" />
+            <stop offset="94%" stop-color="#b81700" stop-opacity="0.55" />
+            <stop offset="100%" stop-color="#5c0800" stop-opacity="0.85" />
+          </radialGradient>
+
+          <!-- Lug gradients -->
+          <linearGradient id="lug-left" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#e32200" />
+            <stop offset="45%" stop-color="#ff491a" />
+            <stop offset="100%" stop-color="#bd1900" />
+          </linearGradient>
+
+          <linearGradient id="lug-right" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#bd1900" />
+            <stop offset="55%" stop-color="#ff491a" />
+            <stop offset="100%" stop-color="#d41c00" />
+          </linearGradient>
+
+          <!-- Charcoal silicone strap -->
+          <linearGradient id="strap-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#2c3138" />
+            <stop offset="22%" stop-color="#484f58" />
+            <stop offset="55%" stop-color="#3b4149" />
+            <stop offset="85%" stop-color="#2f353d" />
+            <stop offset="100%" stop-color="#20242a" />
+          </linearGradient>
+
+          <!-- Metallic silver crown -->
+          <linearGradient id="crown-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#6b727a" />
+            <stop offset="20%" stop-color="#eef2f6" />
+            <stop offset="42%" stop-color="#b8c0c9" />
+            <stop offset="68%" stop-color="#474d54" />
+            <stop offset="88%" stop-color="#cfd6de" />
+            <stop offset="100%" stop-color="#3c4248" />
+          </linearGradient>
+
+          <!-- Blue metallic sunburst minute ring -->
+          <radialGradient id="blue-ring-grad" cx="50%" cy="50%" r="50%">
+            <stop offset="55%" stop-color="#0089cc" />
+            <stop offset="76%" stop-color="#00a6ea" />
+            <stop offset="92%" stop-color="#0090d4" />
+            <stop offset="100%" stop-color="#006aa8" />
+          </radialGradient>
+
+          <!-- Glossy radial sheen on blue ring -->
+          <linearGradient id="blue-sheen" x1="15%" y1="0%" x2="85%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28" />
+            <stop offset="25%" stop-color="#ffffff" stop-opacity="0.04" />
+            <stop offset="50%" stop-color="#001e3d" stop-opacity="0.16" />
+            <stop offset="75%" stop-color="#ffffff" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#002244" stop-opacity="0.18" />
+          </linearGradient>
+
+          <!-- Inner white glossy face -->
+          <radialGradient id="white-dial-grad" cx="42%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="78%" stop-color="#f7f9fc" />
+            <stop offset="100%" stop-color="#e3eaf2" />
+          </radialGradient>
+
+          <!-- Hour hand red gradient -->
+          <linearGradient id="hour-hand-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ff4536" />
+            <stop offset="45%" stop-color="#e21d24" />
+            <stop offset="100%" stop-color="#a80f16" />
+          </linearGradient>
+
+          <!-- Minute hand blue gradient -->
+          <linearGradient id="minute-hand-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#2286dc" />
+            <stop offset="48%" stop-color="#0e5fb3" />
+            <stop offset="100%" stop-color="#083d78" />
+          </linearGradient>
+
+          <!-- Center pinion metallic rivet -->
+          <radialGradient id="pinion-grad" cx="35%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="#dce2e9" />
+            <stop offset="35%" stop-color="#7c8591" />
+            <stop offset="75%" stop-color="#353b42" />
+            <stop offset="100%" stop-color="#1e2328" />
+          </radialGradient>
+
+          <!-- Subtle domed glass reflection -->
+          <linearGradient id="glass-gloss" x1="15%" y1="5%" x2="65%" y2="70%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34" />
+            <stop offset="30%" stop-color="#ffffff" stop-opacity="0.10" />
+            <stop offset="55%" stop-color="#ffffff" stop-opacity="0" />
+          </linearGradient>
+
+          <!-- Clip path for dial interior -->
+          <clipPath id="dial-clip">
+            <circle cx="300" cy="360" r="196" />
+          </clipPath>
+
+          <!-- Inner dial glass ring bevel -->
+          <radialGradient id="dial-edge-shadow" cx="50%" cy="50%" r="50%">
+            <stop offset="91%" stop-color="#000000" stop-opacity="0" />
+            <stop offset="97%" stop-color="#002b4d" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#001a30" stop-opacity="0.48" />
+          </radialGradient>
+
+          <!-- Slight curved path for crystal gloss highlight -->
+          <radialGradient id="bezel-specular" cx="32%" cy="18%" r="48%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.38" />
+            <stop offset="55%" stop-color="#ffffff" stop-opacity="0.06" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <g filter="url(#watch-shadow)">
+          <!-- Top Strap -->
+          <g id="strap-top">
+            <rect x="206" y="42" width="188" height="118" rx="14" fill="url(#strap-grad)" />
+            <!-- Molded horizontal hinge bar -->
+            <rect x="196" y="100" width="208" height="38" rx="16" fill="url(#strap-grad)" stroke="#23282e" stroke-width="1.5" />
+            <rect x="202" y="106" width="196" height="8" rx="4" fill="#636b75" opacity="0.35" />
+            <!-- Colorful 3D racing/truck strap accents peeking at top -->
+            <path d="M214,88 L256,88 L262,56 L220,56 Z" rx="6" fill="#0d5ca8" stroke="#18212b" stroke-width="2" />
+            <rect x="228" y="64" width="22" height="14" rx="3" fill="#ffbe0b" />
+            <rect x="274" y="60" width="54" height="28" rx="6" fill="#182028" />
+            <circle cx="290" cy="74" r="9" fill="#0e4a8c" />
+            <circle cx="290" cy="74" r="4" fill="#ff8f1c" />
+            <path d="M336,88 L382,88 L378,56 L338,56 Z" fill="#1769c2" stroke="#18212b" stroke-width="2" />
+            <rect x="348" y="66" width="22" height="10" rx="2" fill="#2e343b" />
+          </g>
+
+          <!-- Bottom Strap -->
+          <g id="strap-bottom">
+            <rect x="206" y="560" width="188" height="118" rx="14" fill="url(#strap-grad)" />
+            <!-- Molded horizontal hinge bar -->
+            <rect x="196" y="582" width="208" height="38" rx="16" fill="url(#strap-grad)" stroke="#23282e" stroke-width="1.5" />
+            <rect x="202" y="588" width="196" height="8" rx="4" fill="#636b75" opacity="0.32" />
+            <!-- Colorful 3D accents peeking at bottom (red, yellow, dark treads) -->
+            <rect x="218" y="628" width="44" height="32" rx="6" fill="#d91e26" stroke="#1d2228" stroke-width="2" />
+            <rect x="228" y="636" width="22" height="12" rx="3" fill="#ff4d4d" opacity="0.7" />
+            <rect x="274" y="626" width="58" height="34" rx="5" fill="#1e2329" />
+            <path d="M278,632 L326,632 L318,654 L286,654 Z" fill="#ffcf24" />
+            <rect x="342" y="628" width="42" height="32" rx="6" fill="#1b2026" stroke="#2d333b" stroke-width="2" />
+            <path d="M348,636 L378,636" stroke="#4d5560" stroke-width="4" stroke-linecap="round" />
+            <path d="M348,648 L378,648" stroke="#4d5560" stroke-width="4" stroke-linecap="round" />
+          </g>
+
+          <!-- Top Lugs -->
+          <path d="M188,162 Q194,106 205,102 Q216,100 222,126 L228,164 Z" fill="url(#lug-left)" />
+          <path d="M412,162 Q406,106 395,102 Q384,100 378,126 L372,164 Z" fill="url(#lug-right)" />
+
+          <!-- Bottom Lugs -->
+          <path d="M188,558 Q194,614 205,618 Q216,620 222,594 L228,556 Z" fill="url(#lug-left)" />
+          <path d="M412,558 Q406,614 395,618 Q384,620 378,594 L372,556 Z" fill="url(#lug-right)" />
+
+          <!-- Metallic Silver Crown (3 o'clock) -->
+          <g id="watch-crown">
+            <!-- Stem -->
+            <rect x="524" y="346" width="12" height="28" fill="#5b626b" />
+            <!-- Knurled body -->
+            <rect x="532" y="335" width="24" height="50" rx="6" fill="url(#crown-grad)" stroke="#3e444c" stroke-width="1" />
+            <!-- Fluted ridges -->
+            <line x1="536" y1="337" x2="536" y2="383" stroke="#3c4248" stroke-width="1" opacity="0.45" />
+            <line x1="540" y1="336" x2="540" y2="384" stroke="#ffffff" stroke-width="1" opacity="0.35" />
+            <line x1="544" y1="336" x2="544" y2="384" stroke="#3c4248" stroke-width="1" opacity="0.45" />
+            <line x1="548" y1="336" x2="548" y2="384" stroke="#ffffff" stroke-width="1" opacity="0.3" />
+            <line x1="552" y1="337" x2="552" y2="383" stroke="#3c4248" stroke-width="1" opacity="0.45" />
+          </g>
+
+          <!-- Main Red-Orange Plastic Round Case / Bezel -->
+          <circle cx="300" cy="360" r="232" fill="url(#bezel-grad)" />
+          <circle cx="300" cy="360" r="232" fill="url(#bezel-specular)" />
+          <!-- Inner sculpted rim ring -->
+          <circle cx="300" cy="360" r="204" fill="none" stroke="#ff6c3d" stroke-width="2" opacity="0.45" />
+          <circle cx="300" cy="360" r="198" fill="none" stroke="#850e00" stroke-width="3" opacity="0.65" />
+
+          <!-- Subtle bezel gloss arc -->
+          <path
+            d="M 148 212 A 212 212 0 0 1 392 170"
+            fill="none"
+            stroke="#ffffff"
+            stroke-width="10"
+            stroke-linecap="round"
+            opacity="0.22"
+          />
+          <path
+            d="M 155 516 A 212 212 0 0 0 432 510"
+            fill="none"
+            stroke="#6e0a00"
+            stroke-width="10"
+            stroke-linecap="round"
+            opacity="0.28"
+          />
+
+          <!-- DIAL FACE (clipped inside bezel) -->
+          <g clip-path="url(#dial-clip)">
+            <!-- Outer blue metallic minute ring -->
+            <circle cx="300" cy="360" r="196" fill="url(#blue-ring-grad)" />
+            <circle cx="300" cy="360" r="196" fill="url(#blue-sheen)" />
+
+            <!-- Inner white circular face (meets blue right behind hour circles) -->
+            <circle cx="300" cy="360" r="113" fill="url(#white-dial-grad)" />
+
+            <!-- Very subtle inner decorative faint ring line -->
+            <circle cx="300" cy="360" r="113" fill="none" stroke="#0077b6" stroke-width="1.5" opacity="0.18" />
+
+            <!-- SCHOOL Watch logo in bottom center of white dial -->
+            <g id="school-watch-logo" transform="translate(300, 412)">
+              <text
+                x="0"
+                y="0"
+                text-anchor="middle"
+                font-family="Fredoka, Nunito, sans-serif"
+                font-weight="700"
+                font-size="18.5"
+                letter-spacing="1.2"
+                fill="#fff5eb"
+                stroke="#f25c19"
+                stroke-width="1.6"
+                paint-order="stroke fill"
+              >SCHOOL</text>
+              <text
+                x="2"
+                y="18"
+                text-anchor="middle"
+                font-family="Pacifico, cursive"
+                font-size="15.5"
+                fill="#f25c19"
+                opacity="0.95"
+              >Watch</text>
+            </g>
+
+            <!-- Populated by JS: 60 white dots, 12 outer minute numbers, 12 colored hour circles -->
+            <g id="minute-dots-layer"></g>
+            <g id="minute-numbers-layer"></g>
+            <g id="hour-circles-layer"></g>
+
+            <!-- HANDS -->
+            <!-- Hour Hand (Red with "HOUR" text and mini monster truck) -->
+            <g id="hour-hand" class="watch-hand" transform="rotate(0, 300, 360)" filter="url(#hand-shadow)">
+              <!-- Hand shaft pointing UP (12 o'clock) when rotation = 0 -->
+              <g transform="translate(300, 360)">
+                <path
+                  d="M -11,18
+                     A 11,11 0 0 0 11,18
+                     L 10,-94
+                     L 0,-112
+                     L -10,-94
+                     Z"
+                  fill="url(#hour-hand-grad)"
+                  stroke="#870c12"
+                  stroke-width="1"
+                />
+                <!-- Subtle glossy highlight strip along left edge -->
+                <path d="M -7,10 L -6,-91 L -1,-103 L -1,-90 Z" fill="#ffffff" opacity="0.22" />
+
+                <!-- White "HOUR" lettering along the shaft -->
+                <text
+                  transform="translate(0, -56) rotate(-90)"
+                  text-anchor="middle"
+                  dominant-baseline="central"
+                  font-family="Nunito, Fredoka, sans-serif"
+                  font-weight="800"
+                  font-size="15.5"
+                  letter-spacing="1.4"
+                  fill="#ffffff"
+                >HOUR</text>
+
+                <!-- Mini red monster truck riding on the hour hand -->
+                <g transform="translate(-11, -60) rotate(-90) scale(1.12)" filter="url(#truck-shadow)">
+                  <!-- Suspension / undercarriage -->
+                  <rect x="-15" y="1" width="30" height="4.5" rx="2" fill="#2b2f36" />
+                  <line x1="-12" y1="3" x2="-10" y2="-3" stroke="#525a66" stroke-width="2.5" />
+                  <line x1="12" y1="3" x2="10" y2="-3" stroke="#525a66" stroke-width="2.5" />
+
+                  <!-- Truck Body (Red lifted pickup) -->
+                  <path
+                    d="M -21,-2
+                       L -21,-8
+                       L -8,-9
+                       L -3,-17
+                       L 11,-17
+                       L 15,-9
+                       L 21,-8
+                       L 21,-2
+                       Z"
+                    fill="#d91e18"
+                    stroke="#590a07"
+                    stroke-width="1"
+                  />
+                  <!-- Roof highlight -->
+                  <path d="M -2,-15.5 L 10,-15.5" stroke="#ff7a6b" stroke-width="1.6" stroke-linecap="round" />
+
+                  <!-- Cab Window -->
+                  <path d="M -1,-14.5 L 8.5,-14.5 L 11.5,-9.5 L -4.5,-9.5 Z" fill="#202a36" />
+                  <path d="M 1,-13.5 L 5,-13.5 L 2,-10 L -1,-10 Z" fill="#7aa6cc" opacity="0.55" />
+
+                  <!-- Flames decal along side -->
+                  <path
+                    d="M 19,-5
+                       C 14,-7 10,-8 5,-6.5
+                       C 8,-8.5 3,-10 -3,-7
+                       C 1,-5 -2,-4 -8,-5
+                       C -1,-3.5 5,-2.5 19,-3.5 Z"
+                    fill="#ffd60a"
+                  />
+                  <path
+                    d="M 19,-4.5
+                       C 14,-6 9,-6.5 4,-5.2
+                       C 7,-6.5 2,-7 -1,-5.5
+                       C 5,-4 12,-3.5 19,-4 Z"
+                    fill="#ff6b00"
+                  />
+
+                  <!-- Front & Rear Rollbar detail -->
+                  <path d="M -10,-9 L -4,-16" stroke="#c8d0d9" stroke-width="1.4" stroke-linecap="round" />
+
+                  <!-- Rear Big Knobby Tire -->
+                  <g transform="translate(-13, 6)">
+                    <circle r="9.2" fill="#171a1e" stroke="#0b0d0f" stroke-width="1.5" stroke-dasharray="3.2 2" />
+                    <circle r="7.5" fill="#23282e" />
+                    <circle r="3.6" fill="#bfc7d1" stroke="#4d5560" stroke-width="0.9" />
+                    <circle r="1.4" fill="#3a4048" />
+                  </g>
+
+                  <!-- Front Big Knobby Tire -->
+                  <g transform="translate(13, 6)">
+                    <circle r="9.2" fill="#171a1e" stroke="#0b0d0f" stroke-width="1.5" stroke-dasharray="3.2 2" />
+                    <circle r="7.5" fill="#23282e" />
+                    <circle r="3.6" fill="#bfc7d1" stroke="#4d5560" stroke-width="0.9" />
+                    <circle r="1.4" fill="#3a4048" />
+                  </g>
+                </g>
+
+                <!-- Wide invisible hit target for dragging in practice mode -->
+                <rect x="-24" y="-116" width="48" height="140" fill="transparent" />
+              </g>
+            </g>
+
+            <!-- Minute Hand (Royal Blue with "MINUTE" text) -->
+            <g id="minute-hand" class="watch-hand" transform="rotate(0, 300, 360)" filter="url(#hand-shadow)">
+              <g transform="translate(300, 360)">
+                <path
+                  d="M -10.5,20
+                     A 10.5,10.5 0 0 0 10.5,20
+                     L 9.8,-138
+                     L 0,-156
+                     L -9.8,-138
+                     Z"
+                  fill="url(#minute-hand-grad)"
+                  stroke="#052a54"
+                  stroke-width="1"
+                />
+                <!-- Subtle glossy highlight strip -->
+                <path d="M -6.5,12 L -5.8,-135 L -1,-147 L -1,-134 Z" fill="#ffffff" opacity="0.24" />
+
+                <!-- White "MINUTE" lettering along shaft -->
+                <text
+                  transform="translate(0, -76) rotate(-90)"
+                  text-anchor="middle"
+                  dominant-baseline="central"
+                  font-family="Nunito, Fredoka, sans-serif"
+                  font-weight="800"
+                  font-size="14.5"
+                  letter-spacing="1.2"
+                  fill="#ffffff"
+                >MINUTE</text>
+
+                <!-- Wide invisible hit target for dragging in practice mode -->
+                <rect x="-24" y="-160" width="48" height="184" fill="transparent" />
+              </g>
+            </g>
+
+            <!-- Center Pinion Cap -->
+            <g transform="translate(300, 360)">
+              <circle r="12.5" fill="url(#pinion-grad)" stroke="#23282e" stroke-width="1" />
+              <circle r="5.5" fill="#4f5761" opacity="0.7" />
+              <circle cx="-2" cy="-2" r="2.2" fill="#e6ecf2" opacity="0.85" />
+            </g>
+
+            <!-- Subtle crystal inner edge shadow -->
+            <circle cx="300" cy="360" r="196" fill="url(#dial-edge-shadow)" pointer-events="none" />
+
+            <!-- Curved glass crystal reflection -->
+            <ellipse
+              cx="236"
+              cy="252"
+              rx="145"
+              ry="92"
+              transform="rotate(-26, 236, 252)"
+              fill="url(#glass-gloss)"
+              pointer-events="none"
+            />
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <section class="controls" aria-label="Clock controls">
+      <div class="digital-readout" id="digital-readout" aria-live="polite">--:--</div>
+
+      <div class="control-buttons">
+        <button type="button" class="btn btn-active" id="mode-live-btn">Live Time</button>
+        <button type="button" class="btn" id="mode-practice-btn">Practice Mode</button>
+        <button type="button" class="btn btn-secondary" id="reset-now-btn" hidden>Back to Now</button>
+      </div>
+
+      <p class="hint" id="practice-hint" hidden>
+        Drag the red <strong>HOUR</strong> or blue <strong>MINUTE</strong> hand to practice telling time.
+      </p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
