@@ -260,8 +260,17 @@
   }
 
   // Wire up events
+  let digitalVisible = true;
+  function toggleDigitalTime() {
+    digitalVisible = !digitalVisible;
+    digitalReadout.hidden = !digitalVisible;
+    toggleDigitalBtn.textContent = digitalVisible ? "Hide Time" : "Show Time";
+    toggleDigitalBtn.setAttribute("aria-pressed", String(!digitalVisible));
+  }
+
   modeLiveBtn.addEventListener("click", switchToLive);
   modePracticeBtn.addEventListener("click", switchToPractice);
+  toggleDigitalBtn.addEventListener("click", toggleDigitalTime);
   resetNowBtn.addEventListener("click", switchToLive);
 
   hourHand.addEventListener("pointerdown", (e) => onPointerDown("hour", e));
