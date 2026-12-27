@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>School Watch — Interactive Analog Clock</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ff3308'/%3E%3Ccircle cx='32' cy='32' r='23' fill='%230099dd'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23ffffff'/%3E%3Cline x1='32' y1='32' x2='32' y2='18' stroke='%230e5fb3' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='32' y1='32' x2='42' y2='32' stroke='%23e21d24' stroke-width='4.5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%23333'/%3E%3C/svg%3E">
-  <meta name="description" content="A faithful interactive replica of a colorful kids' School Watch featuring a red-orange bezel, blue minute ring, rainbow hour circles, and a monster truck hour hand.">
+  <meta name="description" content="A faithful interactive replica of a colorful kids' School Watch featuring a red-orange bezel, blue minute ring, rainbow hour circles, and a ticking monster truck seconds hand.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&family=Pacifico&display=swap" rel="stylesheet">
@@ -285,7 +285,7 @@
             <g id="hour-circles-layer"></g>
 
             <!-- HANDS -->
-            <!-- Hour Hand (Red with "HOUR" text and mini monster truck) -->
+            <!-- Hour Hand (Red with "HOUR" text) -->
             <g id="hour-hand" class="watch-hand" transform="rotate(0, 300, 360)" filter="url(#hand-shadow)">
               <!-- Hand shaft pointing UP (12 o'clock) when rotation = 0 -->
               <g transform="translate(300, 360)">
@@ -315,8 +315,50 @@
                   fill="#ffffff"
                 >HOUR</text>
 
-                <!-- Mini red monster truck riding on the hour hand -->
-                <g transform="translate(-11, -60) rotate(-90) scale(1.12)" filter="url(#truck-shadow)">
+                <!-- Wide invisible hit target for dragging in practice mode -->
+                <rect x="-24" y="-116" width="48" height="140" fill="transparent" />
+              </g>
+            </g>
+
+            <!-- Minute Hand (Royal Blue with "MINUTE" text) -->
+            <g id="minute-hand" class="watch-hand" transform="rotate(0, 300, 360)" filter="url(#hand-shadow)">
+              <g transform="translate(300, 360)">
+                <path
+                  d="M -10.5,20
+                     A 10.5,10.5 0 0 0 10.5,20
+                     L 9.8,-138
+                     L 0,-156
+                     L -9.8,-138
+                     Z"
+                  fill="url(#minute-hand-grad)"
+                  stroke="#052a54"
+                  stroke-width="1"
+                />
+                <!-- Subtle glossy highlight strip -->
+                <path d="M -6.5,12 L -5.8,-135 L -1,-147 L -1,-134 Z" fill="#ffffff" opacity="0.24" />
+
+                <!-- White "MINUTE" lettering along shaft -->
+                <text
+                  transform="translate(0, -76) rotate(-90)"
+                  text-anchor="middle"
+                  dominant-baseline="central"
+                  font-family="Nunito, Fredoka, sans-serif"
+                  font-weight="800"
+                  font-size="14.5"
+                  letter-spacing="1.2"
+                  fill="#ffffff"
+                >MINUTE</text>
+
+                <!-- Wide invisible hit target for dragging in practice mode -->
+                <rect x="-24" y="-160" width="48" height="184" fill="transparent" />
+              </g>
+            </g>
+
+            <!-- Seconds Hand (Clear rotating disc with mini red monster truck ticking clockwise) -->
+            <g id="second-hand" transform="rotate(0, 300, 360)" pointer-events="none">
+              <g transform="translate(300, 360)">
+                <!-- Mini red monster truck driving clockwise around the dial -->
+                <g transform="translate(0, -68) scale(1.12)" filter="url(#truck-shadow)">
                   <!-- Suspension / undercarriage -->
                   <rect x="-15" y="1" width="30" height="4.5" rx="2" fill="#2b2f36" />
                   <line x1="-12" y1="3" x2="-10" y2="-3" stroke="#525a66" stroke-width="2.5" />
@@ -380,43 +422,6 @@
                     <circle r="1.4" fill="#3a4048" />
                   </g>
                 </g>
-
-                <!-- Wide invisible hit target for dragging in practice mode -->
-                <rect x="-24" y="-116" width="48" height="140" fill="transparent" />
-              </g>
-            </g>
-
-            <!-- Minute Hand (Royal Blue with "MINUTE" text) -->
-            <g id="minute-hand" class="watch-hand" transform="rotate(0, 300, 360)" filter="url(#hand-shadow)">
-              <g transform="translate(300, 360)">
-                <path
-                  d="M -10.5,20
-                     A 10.5,10.5 0 0 0 10.5,20
-                     L 9.8,-138
-                     L 0,-156
-                     L -9.8,-138
-                     Z"
-                  fill="url(#minute-hand-grad)"
-                  stroke="#052a54"
-                  stroke-width="1"
-                />
-                <!-- Subtle glossy highlight strip -->
-                <path d="M -6.5,12 L -5.8,-135 L -1,-147 L -1,-134 Z" fill="#ffffff" opacity="0.24" />
-
-                <!-- White "MINUTE" lettering along shaft -->
-                <text
-                  transform="translate(0, -76) rotate(-90)"
-                  text-anchor="middle"
-                  dominant-baseline="central"
-                  font-family="Nunito, Fredoka, sans-serif"
-                  font-weight="800"
-                  font-size="14.5"
-                  letter-spacing="1.2"
-                  fill="#ffffff"
-                >MINUTE</text>
-
-                <!-- Wide invisible hit target for dragging in practice mode -->
-                <rect x="-24" y="-160" width="48" height="184" fill="transparent" />
               </g>
             </g>
 

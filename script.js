@@ -24,6 +24,7 @@
   const hourCirclesLayer = document.getElementById("hour-circles-layer");
   const hourHand = document.getElementById("hour-hand");
   const minuteHand = document.getElementById("minute-hand");
+  const secondHand = document.getElementById("second-hand");
   const digitalReadout = document.getElementById("digital-readout");
   const watchSvg = document.getElementById("watch-svg");
 
@@ -144,6 +145,16 @@
     minuteHand.setAttribute("transform", `rotate(${minuteAngle.toFixed(2)}, ${CX}, ${CY})`);
   }
 
+  let lastSecondTick = -1;
+  function updateSecondHand(now = new Date()) {
+    const seconds = now.getSeconds();
+    if (seconds !== lastSecondTick) {
+      lastSecondTick = seconds;
+      const secondAngle = seconds * 6;
+      secondHand.setAttribute("transform", `rotate(${secondAngle}, ${CX}, ${CY})`);
+    }
+  }
+
   function renderLiveTime() {
     const now = new Date();
     const hours = now.getHours();
@@ -156,6 +167,7 @@
     const hourAngle = ((hours % 12) + exactMinutes / 60) * 30;
 
     setHandsRotation(hourAngle, minuteAngle);
+    updateSecondHand(now);
     digitalReadout.textContent = format12Hour(hours, minutes, true);
   }
 
@@ -267,6 +279,8 @@
   function tick() {
     if (mode === "live") {
       renderLiveTime();
+    } else {
+      updateSecondHand();
     }
     requestAnimationFrame(tick);
   }
